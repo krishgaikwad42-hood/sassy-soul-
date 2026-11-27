@@ -1,26 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700&family=Rozha+One&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory:         #fff8ee;
+  --ivory-2:       #fbeedb;
+  --ivory-3:       #f5e2c6;
+  --card:          #fffdf8;
+  --saffron:       #e2791b;
+  --saffron-deep:  #b4500a;
+  --marigold:      #f4b23a;
+  --magenta:       #9c1d5e;
+  --magenta-deep:  #6e1242;
+  --emerald:       #0e6b53;
+  --emerald-deep:  #0a4a3b;
+  --gold:          #c49a3c;
+  --gold-soft:     #e8cf8f;
+  --ink:           #2b1420;
+  --heading:       #4f0d30;
+  --muted:         #6b5260;
+  --line:          #ead6b8;
+  --night:         #24101b;
+  --shadow-sm:     0 2px 10px rgba(79,13,48,.06);
+  --shadow-md:     0 18px 40px -18px rgba(79,13,48,.28);
+  --shadow-lg:     0 34px 70px -30px rgba(79,13,48,.45);
+  --ff-display:    "Rozha One", "Georgia", "Times New Roman", serif;
+  --ff-body:       "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius:        14px;
+  --container:     1200px;
+  --ease:          cubic-bezier(.22,.61,.36,1);
+  --toran:         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44' viewBox='0 0 48 44'%3E%3Crect width='48' height='5' fill='%236e1242'/%3E%3Cpath d='M12 5c-6.5 6-6.5 14 0 21c6.5-7 6.5-15 0-21z' fill='%230e6b53'/%3E%3Cpath d='M12 8v15' stroke='%2366b38f' stroke-width='.8'/%3E%3Cpath d='M36 5c-6.5 6-6.5 14 0 21c6.5-7 6.5-15 0-21z' fill='%232f8a5f'/%3E%3Cpath d='M36 8v15' stroke='%2393d1b0' stroke-width='.8'/%3E%3Cpath d='M24 5v28' stroke='%23c49a3c' stroke-width='1'/%3E%3Ccircle cx='24' cy='11' r='4.3' fill='%23e2791b'/%3E%3Ccircle cx='24' cy='19.5' r='4.3' fill='%23f4b23a'/%3E%3Ccircle cx='24' cy='28' r='4.3' fill='%23e2791b'/%3E%3Cpath d='M20.5 33h7L24 41z' fill='%239c1d5e'/%3E%3Ccircle cx='0' cy='7' r='3.6' fill='%23f4b23a'/%3E%3Ccircle cx='48' cy='7' r='3.6' fill='%23f4b23a'/%3E%3C/svg%3E");
+  --block-print:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23e8cf8f' stroke-opacity='.2' stroke-width='1'%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3Cpath d='M22 7c4.5 5 4.5 10 0 15c-4.5-5-4.5-10 0-15zM22 37c4.5-5 4.5-10 0-15c-4.5 5-4.5 10 0 15zM7 22c5-4.5 10-4.5 15 0c-5 4.5-10 4.5-15 0zM37 22c-5-4.5-10-4.5-15 0c5 4.5 10 4.5 15 0z'/%3E%3C/g%3E%3Cg fill='%23e8cf8f' fill-opacity='.22'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='44' cy='0' r='2'/%3E%3Ccircle cx='0' cy='44' r='2'/%3E%3Ccircle cx='44' cy='44' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  --arch-mask:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140V50C0 27 25 17 39 9C45 5.5 48 3 50 0C52 3 55 5.5 61 9C75 17 100 27 100 50V140Z'/%3E%3C/svg%3E");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 1.08rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  color: var(--heading);
+  line-height: 1.12;
+  margin: 0 0 .5em;
+}
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--magenta); text-decoration: none; transition: color .2s var(--ease); }
+a:hover { color: var(--saffron-deep); }
+img { max-width: 100%; height: auto; display: block; }
+::selection { background: var(--marigold); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -80px; z-index: 3000;
+  background: var(--magenta-deep); color: #fff;
+  padding: .7rem 1.2rem; border-radius: 8px; font-weight: 600;
+  transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 12px; color: #fff; }
+
+.toran { height: 44px; background: var(--toran) repeat-x 0 0 / 48px 44px; }
+.toran-sm { height: 22px; background: var(--toran) repeat-x 0 0 / 24px 22px; transition: height .25s var(--ease); }
+
+.arch { mask: var(--arch-mask) center / 100% 100% no-repeat; overflow: hidden; }
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+
+.block-print-bg { background: var(--magenta-deep) var(--block-print); }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 140s linear infinite; }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .08s; }
+.reveal.d2 { transition-delay: .16s; }
+.reveal.d3 { transition-delay: .24s; }
+.reveal.d4 { transition-delay: .32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spin-slow { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.section { padding: 104px 0; position: relative; }
+@media (max-width: 767px) { .section { padding: 68px 0; } }
+
+.eyebrow {
+  font-size: .8rem; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--saffron-deep); margin-bottom: .8rem;
+  display: block;
+}
+
+.orn { display: block; width: 150px; height: 20px; color: var(--gold); margin: .4rem 0 1.2rem; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--ivory-3) 0%, var(--ivory-2) 50%, var(--ivory-3) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius);
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .2rem .7rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.badge-green   { background: #d1fae5; color: #065f46; }
+.badge-yellow  { background: #fef3c7; color: #92400e; }
+.badge-red     { background: #fee2e2; color: #991b1b; }
+.badge-blue    { background: #dbeafe; color: #1e40af; }
+.badge-gray    { background: var(--ivory-3); color: var(--muted); }
+.badge-magenta { background: #fce7f3; color: var(--magenta-deep); }
+
+/* Gallery masonry */
+.gallery-masonry { columns: 2; column-gap: 1rem; }
+@media (min-width: 640px)  { .gallery-masonry { columns: 3; } }
+@media (min-width: 1024px) { .gallery-masonry { columns: 4; } }
+.gallery-masonry-item { break-inside: avoid; margin-bottom: 1rem; }

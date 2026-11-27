@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sassy Soul Creation PhotoFilms
+
+Full-stack wedding photography and cinematography platform built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Supabase**, and **Google Drive API v3** (server-side Service Account).
+
+## Architecture Overview
+
+- **Public Studio Site**: Home, About, Services, Portfolio (`/portfolio`, `/portfolio/[slug]`), Wedding Stories (`/weddings`, `/weddings/[slug]`), Packages, Contact, and Enquiry form (`/enquire`).
+- **Private Client Galleries**: Authenticated client portal (`/client/login`, `/my-gallery`, `/my-gallery/[eventSlug]`) backed by Supabase Auth & Row-Level Security (`wedding_clients`).
+- **Admin Dashboard**: Protected `/admin` workspace for weddings, Google Drive folder sync, media library, portfolio projects, packages, testimonials, enquiries, bookings, client access, site settings, and audit logs.
+- **Server-Side Google Drive Integration**: Scans wedding folders and ceremony subfolders using a Service Account (`lib/google-drive/client.ts`, `lib/google-drive/sync.ts`) and proxies thumbnails securely via `/api/drive/thumbnail`.
 
 ## Getting Started
 
-First, run the development server:
+1. Copy `.env.example` to `.env.local` and fill in your Supabase and Google Cloud credentials (`PENDING_SETUP` placeholders are safe for local UI preview).
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup Guides
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Supabase Setup](docs/supabase-setup.md)
+- [Google Cloud & Drive Setup](docs/google-cloud-setup.md)
+- [Vercel Deployment](docs/deployment.md)
